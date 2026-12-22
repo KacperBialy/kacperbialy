@@ -6,7 +6,7 @@ import { DEFAULT_LANG, LANGS } from './src/i18n';
 import { callouts, checklists, codeFrame, copyLabels, typeNames } from './src/lib/markdown';
 
 export default defineConfig({
-  site: 'https://blog.example.com',
+  site: 'https://kacperbialy.com',
   trailingSlash: 'always',
   i18n: { locales: [...LANGS], defaultLocale: DEFAULT_LANG },
   integrations: [sitemap()],
