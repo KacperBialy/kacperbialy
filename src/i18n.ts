@@ -1,10 +1,10 @@
-export const LANGS = ['pl', 'en'] as const;
+export const LANGS = ['en', 'pl'] as const;
 export type Lang = (typeof LANGS)[number];
-export const DEFAULT_LANG: Lang = 'pl';
+export const DEFAULT_LANG: Lang = 'en';
 
 export const paths = {
-  pl: { home: '/', posts: '/posty/', rss: '/rss.xml' },
-  en: { home: '/en/', posts: '/en/posts/', rss: '/en/rss.xml' },
+  en: { home: '/', posts: '/posts/', rss: '/rss.xml' },
+  pl: { home: '/pl/', posts: '/pl/posty/', rss: '/pl/rss.xml' },
 };
 
 export const ui = {

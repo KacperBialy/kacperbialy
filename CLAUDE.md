@@ -6,7 +6,7 @@ A personal programming blog in the Arcade 8-bit style. A static Astro site gener
 
 Just the blog, no subpages: home page, post page, RSS. Details in `docs/design-8bit.md`, section "Current scope". The rest of the spec describes the target state and waits for a separate request.
 
-Two languages: Polish (default, `/`) and English (`/en/`). Interface texts live only in `src/i18n.ts`, always in both languages. A post's translation has the same file name in `src/content/posts/pl/` and `src/content/posts/en/`.
+Two languages: English (default, `/`) and Polish (`/pl/`). Interface texts live only in `src/i18n.ts`, always in both languages. A post's translation has the same file name in `src/content/posts/pl/` and `src/content/posts/en/`.
 
 ## Repository language
 

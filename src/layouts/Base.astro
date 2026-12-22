@@ -21,7 +21,7 @@ const fullTitle = title ? `${title} · ${blog.name}` : `${blog.name} · ${t.tagl
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(`/og-${lang}.png`, Astro.site);
 const languages = LANGS.filter((code) => translations[code]);
-const fallback = translations.en ?? translations[DEFAULT_LANG];
+const fallback = translations[DEFAULT_LANG] ?? canonical;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -33,7 +33,7 @@ const fallback = translations.en ?? translations[DEFAULT_LANG];
     <meta name="theme-color" content="#1A1040" />
     <link rel="canonical" href={canonical} />
     {languages.map((code) => <link rel="alternate" hreflang={code} href={new URL(translations[code]!, Astro.site)} />)}
-    <link rel="alternate" hreflang="x-default" href={new URL(fallback!, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(fallback, Astro.site)} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={blog.name} href={new URL(paths[lang].rss, Astro.site)} />
     <link rel="sitemap" href="/sitemap-index.xml" />

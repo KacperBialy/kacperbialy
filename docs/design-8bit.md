@@ -8,7 +8,7 @@ Just the blog, no subpages: home page, post page, RSS and SEO basics (section 7a
 
 Differences from the reference files:
 
-- Header: logo and PL / EN switcher (current language in yellow), on phones too, without the MENU button. RSS works but is announced only in `<head>`.
+- Header: logo and EN / PL switcher (current language in yellow), on phones too, without the MENU button. RSS works but is announced only in `<head>`.
 - Hero without a button; it returns together with the newsletter.
 - Footer: copyright only.
 - Newsletter, pagination and navigation between posts: hidden.
@@ -175,16 +175,16 @@ Press Start 2P 10 px: page numbers and `DALEJ »`. Current page in yellow.
 
 ## 5. Pages
 
-Addresses of the Polish version; the English one lives under `/en/` (posts: `/en/posts/<slug>/`).
+English is the default language under `/`; the Polish version lives under `/pl/` with Polish addresses (posts: `/pl/posty/<slug>/`).
 
 | Address | Content | Reference |
 |---|---|---|
 | `/` | hero, level list, pagination | `home.html` |
-| `/posty/<slug>/` | post | `post.html`, `post-mobile.html` |
-| `/o-mnie/` | player card, equipment, projects | `about.html` |
-| `/tagi/<tag>/` | list of levels with the tag | list layout from `home.html` |
+| `/posts/<slug>/` | post | `post.html`, `post-mobile.html` |
+| `/about/` | player card, equipment, projects | `about.html` |
+| `/tags/<tag>/` | list of levels with the tag | list layout from `home.html` |
 | `/rss.xml` | RSS feed | |
-| `/prywatnosc/` | privacy information | post page layout |
+| `/privacy/` | privacy information | post page layout |
 | `/404` | GAME OVER | to be designed in the same style |
 
 ## 6. Content model
@@ -239,7 +239,7 @@ The post page also has:
 The whole site:
 
 - a sitemap generated at build time and a `robots.txt` pointing to it;
-- readable, permanent addresses: `/posty/<slug>/`, lowercase, no Polish characters, with a consistent trailing slash;
+- readable, permanent addresses: `/posts/<slug>/`, lowercase, no Polish characters, with a consistent trailing slash;
 - entries with `draft: true` do not reach the build, the sitemap or RSS;
 - the 404 page returns a 404 status.
 
@@ -264,7 +264,7 @@ Analytics:
 
 Google Search Console: domain verification through a DNS record (no script on the page), sitemap submission. I do this by hand after deployment.
 
-The `/prywatnosc/` page:
+The privacy page (`/privacy/`, `/pl/prywatnosc/`):
 
 - Short, in plain language, in the post page layout (without the table of contents and level bar).
 - Content: who runs the blog and how to contact them; that the site uses no cookies and does no profiling; that visits are counted by Cloudflare Web Analytics, without identifying people; that the hosting server processes the IP address to deliver the page; a link to the provider's privacy information.

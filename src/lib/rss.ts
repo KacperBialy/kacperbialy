@@ -1,6 +1,6 @@
 import rss from '@astrojs/rss';
 import { blog } from '../config';
-import { ui, type Lang } from '../i18n';
+import { paths, ui, type Lang } from '../i18n';
 import { getPosts } from './posts';
 
 export async function feed(lang: Lang, site: URL) {
@@ -8,7 +8,7 @@ export async function feed(lang: Lang, site: URL) {
   return rss({
     title: blog.name,
     description: ui[lang].description,
-    site,
+    site: new URL(paths[lang].home, site),
     items: posts.map(({ entry, url }) => ({
       title: entry.data.title,
       description: entry.data.description,
