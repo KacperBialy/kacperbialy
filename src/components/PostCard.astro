@@ -1,0 +1,27 @@
+---
+import TimeMeter from './TimeMeter.astro';
+import { toLang, ui } from '../i18n';
+import { isoDate, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { entry, url, level, accent, minutes } = Astro.props.post;
+const t = ui[toLang(Astro.currentLocale)];
+const { title, description, date, tags } = entry.data;
+---
+<article class="card" style={`--accent: ${accent}`}>
+  <div class="card-level"><span>LEVEL</span>{" "}<span class="card-number">{level}</span></div>
+  <div class="card-body">
+    <h3><a href={url}>{title}</a></h3>
+    <p>{description}</p>
+    <span class="card-meta">
+      <time datetime={isoDate(date)}>{isoDate(date)}</time>{tags.length > 0 && ` · ${tags.map((tag) => `#${tag}`).join(' ')}`}
+    </span>
+  </div>
+  <div class="card-time">
+    <span>{t.time} {minutes} MIN</span>
+    <TimeMeter minutes={minutes} />
+  </div>
+</article>

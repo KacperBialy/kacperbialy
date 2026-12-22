@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog – Arcade, widok posta</title>
+<!-- Design reference file. Fonts come from Google Fonts here; host them locally in the project. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#1A1040}
+a{color:#4DE8FF;text-decoration:none}a:hover{color:#FFE14D}
+</style>
+</head>
+<body>
+<div style="background: #1A1040; color: #EDE9FF; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 16px; line-height: 1.75; min-height: 2250px; box-sizing: border-box">
+<div style="max-width: 1120px; margin: 0 auto; padding: 28px 32px 56px; box-sizing: border-box">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding-bottom: 20px; border-bottom: 4px solid #EDE9FF; font-family: 'Press Start 2P', 'Courier New', monospace; font-size: 12px; line-height: 1.6">
+<a href="home.html" style="font-size: 16px; color: #FFE14D">KACPER<span style="color: #FF6FB5">.</span>BLOG</a>
+<nav style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center">
+<a href="home.html" style="color: #4DE8FF">►POSTY</a><a href="about.html" style="color: #EDE9FF">O MNIE</a><a href="about.html" style="color: #EDE9FF">PROJEKTY</a><a href="#" style="color: #EDE9FF">RSS</a>
+</nav>
+</header>
+
+<section style="padding: 48px 0 40px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px">
+<a href="home.html" style="font-family: 'Press Start 2P', monospace; font-size: 11px; line-height: 1.6">« WSZYSTKIE POZIOMY</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-family: 'Press Start 2P', monospace; font-size: 11px; line-height: 1.6">
+<span style="background: #FFE14D; color: #1A1040; padding: 8px 12px">LEVEL 01</span><span>2026-12-12</span><span>CZAS 14 MIN</span>
+<span aria-hidden="true" style="display: flex; gap: 4px"><span style="width: 14px; height: 14px; background: #FFE14D"></span><span style="width: 14px; height: 14px; background: #FFE14D"></span><span style="width: 14px; height: 14px; background: #FFE14D"></span><span style="width: 14px; height: 14px; background: #FFE14D"></span><span style="width: 14px; height: 14px; border: 2px solid #FFE14D; box-sizing: border-box"></span></span>
+</div>
+<h1 style="margin: 0; font-family: 'Press Start 2P', 'Courier New', monospace; font-weight: 400; font-size: 34px; line-height: 1.5; max-width: 1000px">Host header injection: co naprawdę daje <span style="color: #FFE14D">AllowedHosts</span></h1>
+<p style="margin: 0; max-width: 720px; font-size: 18px; color: #C9C2EA">Jedno ustawienie w appsettings nie wystarczy, kiedy aplikacja stoi za reverse proxy. Rozkładam na części nagłówki Forwarded i to, skąd aplikacja bierze swój publiczny adres.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px"><a href="#" style="border: 2px solid #FFE14D; color: #FFE14D; padding: 6px 12px">#security</a><a href="#" style="border: 2px solid #FFE14D; color: #FFE14D; padding: 6px 12px">#aspnetcore</a></div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; border-top: 4px solid #EDE9FF; padding-top: 40px">
+
+<article style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<h2 id="s1" style="margin: 0; font-family: 'Press Start 2P', monospace; font-weight: 400; font-size: 17px; line-height: 1.6; color: #4DE8FF">1. Skąd aplikacja zna swój adres</h2>
+<p style="margin: 0">Kiedy aplikacja generuje link do resetu hasła, zwykle skleja go z <code style="background: #24175A; padding: 2px 6px; color: #FFE14D">Request.Scheme</code> i <code style="background: #24175A; padding: 2px 6px; color: #FFE14D">Request.Host</code>. Tyle że Host to nagłówek, który wysyła klient. Jeśli nikt go po drodze nie sprawdzi, atakujący sam wybiera domenę, która trafi do maila ofiary.</p>
+
+<figure style="margin: 0; border: 4px solid #4DE8FF; box-shadow: 8px 8px 0 #0D0826; background: #0D0826">
+<figcaption style="background: #4DE8FF; color: #1A1040; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'Press Start 2P', monospace; font-size: 10px; line-height: 1.6"><span>ResetController.cs</span><button type="button" style="background: #1A1040; color: #4DE8FF; border: 0; padding: 8px 10px; font: inherit; cursor: pointer">KOPIUJ</button></figcaption>
+<pre style="margin: 0; padding: 20px; overflow-x: auto; font: inherit; font-size: 14px; line-height: 1.7"><span style="color: #9C93C9">// Tak powstaje podatny link</span>
+<span style="color: #FF6FB5">var</span> link = <span style="color: #FFE14D">$"{Request.Scheme}://{Request.Host}/reset?token={token}"</span>;
+<span style="color: #FF6FB5">await</span> mailer.SendAsync(user.Email, link);</pre>
+</figure>
+
+<h2 id="s2" style="margin: 18px 0 0; font-family: 'Press Start 2P', monospace; font-weight: 400; font-size: 17px; line-height: 1.6; color: #4DE8FF">2. Co robi AllowedHosts</h2>
+<p style="margin: 0">Ustawienie włącza middleware filtrujący hosty: żądanie z nagłówkiem Host spoza listy dostaje odpowiedź 400, zanim dotrze do kontrolera. Domyślna gwiazdka przepuszcza wszystko, więc w praktyce filtr jest wyłączony.</p>
+
+<figure style="margin: 0; border: 4px solid #6CFF7A; box-shadow: 8px 8px 0 #0D0826; background: #0D0826">
+<figcaption style="background: #6CFF7A; color: #1A1040; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'Press Start 2P', monospace; font-size: 10px; line-height: 1.6"><span>appsettings.json</span><button type="button" style="background: #1A1040; color: #6CFF7A; border: 0; padding: 8px 10px; font: inherit; cursor: pointer">KOPIUJ</button></figcaption>
+<pre style="margin: 0; padding: 20px; overflow-x: auto; font: inherit; font-size: 14px; line-height: 1.7">{
+  <span style="color: #4DE8FF">"AllowedHosts"</span>: <span style="color: #FFE14D">"blog.example.com;www.example.com"</span>
+}</pre>
+</figure>
+
+<h2 id="s3" style="margin: 18px 0 0; font-family: 'Press Start 2P', monospace; font-weight: 400; font-size: 17px; line-height: 1.6; color: #4DE8FF">3. Reverse proxy zmienia zasady</h2>
+
+<aside style="border: 4px solid #FF6FB5; background: #24175A; display: flex; flex-wrap: wrap">
+<div style="flex: 0 0 120px; background: #FF6FB5; color: #1A1040; padding: 16px 10px; box-sizing: border-box; font-family: 'Press Start 2P', monospace; font-size: 11px; line-height: 1.6; display: flex; align-items: center; justify-content: center; text-align: center">BOSS FIGHT</div>
+<p style="flex: 999 1 320px; min-width: 0; margin: 0; padding: 18px 22px; box-sizing: border-box">Za proxy do aplikacji dociera Host ustawiony przez proxy, a oryginalny siedzi w <code style="color: #FFE14D">X-Forwarded-Host</code>. Filtr sprawdza wtedy coś innego, niż myślisz.</p>
+</aside>
+
+<p style="margin: 0">Dlatego obsługę nagłówków Forwarded trzeba skonfigurować świadomie: wskazać, którym proxy ufasz, i osobno ograniczyć hosty, jakie mogą przyjść w nagłówku przekazanym dalej.</p>
+
+<figure style="margin: 0; border: 4px solid #4DE8FF; box-shadow: 8px 8px 0 #0D0826; background: #0D0826">
+<figcaption style="background: #4DE8FF; color: #1A1040; padding: 8px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'Press Start 2P', monospace; font-size: 10px; line-height: 1.6"><span>Program.cs</span><button type="button" style="background: #1A1040; color: #4DE8FF; border: 0; padding: 8px 10px; font: inherit; cursor: pointer">KOPIUJ</button></figcaption>
+<pre style="margin: 0; padding: 20px; overflow-x: auto; font: inherit; font-size: 14px; line-height: 1.7">builder.Services.Configure&lt;<span style="color: #6CFF7A">ForwardedHeadersOptions</span>&gt;(o =&gt;
+{
+    o.ForwardedHeaders = <span style="color: #6CFF7A">ForwardedHeaders</span>.XForwardedProto
+                       | <span style="color: #6CFF7A">ForwardedHeaders</span>.XForwardedHost;
+    o.KnownProxies.Add(<span style="color: #6CFF7A">IPAddress</span>.Parse(<span style="color: #FFE14D">"10.0.0.5"</span>));
+    o.AllowedHosts = [<span style="color: #FFE14D">"blog.example.com"</span>];
+});</pre>
+</figure>
+
+<h2 id="s4" style="margin: 18px 0 0; font-family: 'Press Start 2P', monospace; font-weight: 400; font-size: 17px; line-height: 1.6; color: #4DE8FF">4. Loot: checklista</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<li style="display: flex; gap: 14px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 16px; height: 16px; background: #6CFF7A; margin-top: 6px"></span><span>AllowedHosts ma konkretne domeny, nie gwiazdkę.</span></li>
+<li style="display: flex; gap: 14px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 16px; height: 16px; background: #6CFF7A; margin-top: 6px"></span><span>Lista zaufanych proxy jest jawna.</span></li>
+<li style="display: flex; gap: 14px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 16px; height: 16px; background: #6CFF7A; margin-top: 6px"></span><span>Hosty z nagłówków Forwarded też są ograniczone.</span></li>
+<li style="display: flex; gap: 14px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 16px; height: 16px; border: 3px solid #6CFF7A; box-sizing: border-box; margin-top: 6px"></span><span>Linki w mailach powstają ze stałego adresu z konfiguracji, nie z żądania.</span></li>
+</ul>
+
+<nav aria-label="Sąsiednie posty" style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px">
+<a href="#" style="border: 4px dashed #6F66A8; color: #B9B1DE; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Press Start 2P', monospace; font-size: 10px; line-height: 1.6">« NOWSZY</span><span>To najnowszy poziom</span></a>
+<a href="#" style="border: 4px solid #4DE8FF; color: #EDE9FF; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 8px 8px 0 #0D0826; background: #24175A"><span style="font-family: 'Press Start 2P', monospace; font-size: 10px; line-height: 1.6; color: #4DE8FF">LEVEL 02 »</span><span style="font-weight: 700">SAML czy OIDC? Ściąga dla zmęczonych backendowców</span></a>
+</nav>
+</article>
+
+<aside style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+<nav aria-label="Spis treści" style="border: 4px solid #EDE9FF; padding: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.5">
+<span style="font-family: 'Press Start 2P', monospace; font-size: 11px; line-height: 1.6; color: #FFE14D">MAPA POZIOMU</span>
+<a href="#s1" style="color: #FFE14D">► 1. Skąd aplikacja zna swój adres</a>
+<a href="#s2" style="color: #EDE9FF">2. Co robi AllowedHosts</a>
+<a href="#s3" style="color: #EDE9FF">3. Reverse proxy zmienia zasady</a>
+<a href="#s4" style="color: #EDE9FF">4. Loot: checklista</a>
+</nav>
+<form style="background: #FFE14D; color: #1A1040; padding: 20px; box-shadow: 6px 6px 0 #FF6FB5; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.5">
+<label for="nl-jp" style="font-family: 'Press Start 2P', monospace; font-size: 11px; line-height: 1.6">NASTĘPNY POZIOM NA MAILA</label>
+<input id="nl-jp" type="email" placeholder="ty@example.com" style="height: 44px; box-sizing: border-box; border: 3px solid #1A1040; background: #fff; color: #1A1040; padding: 0 12px; font: inherit">
+<button type="button" style="height: 44px; background: #1A1040; color: #FFE14D; border: 0; font-family: 'Press Start 2P', monospace; font-size: 10px; cursor: pointer">► SUBSKRYBUJ</button>
+</form>
+</aside>
+</div>
+
+<footer style="margin-top: 56px; padding-top: 20px; border-top: 4px solid #EDE9FF; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-family: 'Press Start 2P', monospace; font-size: 10px; line-height: 2">
+<span>© 2026 [NAZWA BLOGA]</span>
+<span style="display: flex; gap: 20px"><a href="#" style="color: #EDE9FF">GITHUB</a><a href="#" style="color: #EDE9FF">X</a><a href="#" style="color: #EDE9FF">E-MAIL</a></span>
+</footer>
+</div>
+</div>
+</body>
+</html>

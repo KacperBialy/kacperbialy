@@ -1,0 +1,33 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { toLang, ui } from '../i18n';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const { headings } = Astro.props;
+---
+<nav class="toc" aria-labelledby="toc-title">
+  <span id="toc-title" class="toc-title">{ui[toLang(Astro.currentLocale)].levelMap}</span>
+  <ol>
+    {headings.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+  </ol>
+</nav>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
+
+  const update = () => {
+    const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+    const passed = sections.filter((section) => section.getBoundingClientRect().top <= 120).length;
+    const current = atEnd && window.scrollY > 0 ? links.length - 1 : Math.max(0, passed - 1);
+    links.forEach((link, index) =>
+      index === current ? link.setAttribute('aria-current', 'true') : link.removeAttribute('aria-current'),
+    );
+  };
+
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+</script>

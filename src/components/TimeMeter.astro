@@ -1,0 +1,11 @@
+---
+interface Props {
+  minutes: number;
+}
+
+const { minutes } = Astro.props;
+const filled = [5, 8, 12, 16].filter((limit) => minutes > limit).length + 1;
+---
+<span class="meter" aria-hidden="true">
+  {[1, 2, 3, 4, 5].map((step) => <span class:list={{ filled: step <= filled }} />)}
+</span>

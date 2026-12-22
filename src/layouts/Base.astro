@@ -1,0 +1,66 @@
+---
+import { Font } from 'astro:assets';
+import { blog } from '../config';
+import { DEFAULT_LANG, LANGS, paths, toLang, ui, type Lang } from '../i18n';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description: string;
+  translations: Partial<Record<Lang, string>>;
+  type?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>;
+}
+
+const lang = toLang(Astro.currentLocale);
+const t = ui[lang];
+const { title, description, translations, type = 'website', jsonLd } = Astro.props;
+const fullTitle = title ? `${title} · ${blog.name}` : `${blog.name} · ${t.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL(`/og-${lang}.png`, Astro.site);
+const languages = LANGS.filter((code) => translations[code]);
+const fallback = translations.en ?? translations[DEFAULT_LANG];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1A1040" />
+    <link rel="canonical" href={canonical} />
+    {languages.map((code) => <link rel="alternate" hreflang={code} href={new URL(translations[code]!, Astro.site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(fallback!, Astro.site)} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={blog.name} href={new URL(paths[lang].rss, Astro.site)} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={blog.name} />
+    <meta property="og:locale" content={t.locale} />
+    {languages.filter((code) => code !== lang).map((code) => <meta property="og:locale:alternate" content={ui[code].locale} />)}
+    <meta property="og:title" content={title ?? blog.name} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={blog.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? blog.name} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <Font cssVariable="--font-pixel" preload={[{ subset: 'latin' }]} />
+    <Font cssVariable="--font-mono" preload={[{ subset: 'latin', weight: 400 }]} />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <div class="page">
+      <Header translations={translations} />
+      <main><slot /></main>
+      <Footer />
+    </div>
+  </body>
+</html>

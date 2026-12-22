@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import TimeMeter from '../components/TimeMeter.astro';
+import Toc from '../components/Toc.astro';
+import { blog } from '../config';
+import { paths, toLang, ui } from '../i18n';
+import { isoDate, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+
+const lang = toLang(Astro.currentLocale);
+const t = ui[lang];
+const { entry, url, translations, level, accent, minutes } = Astro.props.post;
+const { title, highlight, description, date, updated, tags } = entry.data;
+const { Content, headings } = await render(entry);
+const sections = headings.filter(({ depth }) => depth === 2);
+const [before, after] = highlight && title.includes(highlight) ? title.split(highlight, 2) : [title];
+const address = new URL(url, Astro.site).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: isoDate(date),
+  dateModified: isoDate(updated ?? date),
+  author: { '@type': 'Person', name: blog.author, url: new URL(paths[lang].home, Astro.site).href },
+  image: new URL(`/og-${lang}.png`, Astro.site).href,
+  inLanguage: lang,
+  url: address,
+  mainEntityOfPage: address,
+};
+---
+<Base title={title} description={description} type="article" translations={translations} jsonLd={jsonLd}>
+  <div class="post" style={`--accent: ${accent}`}>
+    <header class="post-header">
+      <a class="back" href={paths[lang].home}>« {t.allLevels}</a>
+      <div class="post-status">
+        <span class="badge">LEVEL {level}</span>
+        <time class="wide-only" datetime={isoDate(date)}>{isoDate(date)}</time>
+        <span>{t.time} {minutes} MIN</span>
+        <TimeMeter minutes={minutes} />
+      </div>
+      <h1>{before}{after !== undefined && <span class="accent">{highlight}</span>}{after}</h1>
+      <p class="lead">{description}</p>
+      <div class="post-meta">
+        <time class="narrow-only" datetime={isoDate(date)}>{isoDate(date)}</time>
+        {tags.map((tag) => <span class="tag">#{tag}</span>)}
+        {updated && <span>{t.updated}: <time datetime={isoDate(updated)}>{isoDate(updated)}</time></span>}
+      </div>
+    </header>
+    <div class="post-layout">
+      <article class="prose numbered"><Content /></article>
+      {sections.length > 0 && <aside class="sidebar"><Toc headings={sections} /></aside>}
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('.copy').forEach((button) => {
+      if (!navigator.clipboard) return;
+      const label = button.textContent;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(button.closest('figure')!.querySelector('pre')!.innerText);
+        button.textContent = 'OK!';
+        setTimeout(() => (button.textContent = label), 1500);
+      });
+    });
+  </script>
+</Base>

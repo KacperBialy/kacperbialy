@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog – Arcade, post na telefonie</title>
+<!-- Design reference file. Fonts come from Google Fonts here; host them locally in the project. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#1A1040}
+a{color:#4DE8FF;text-decoration:none}a:hover{color:#FFE14D}
+</style>
+</head>
+<body>
+<div style="width: 390px; min-height: 1600px; box-sizing: border-box; background: #1A1040; color: #EDE9FF; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 16px; line-height: 1.7; padding: 16px 20px 40px; display: flex; flex-direction: column; gap: 24px">
+
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 4px solid #EDE9FF; font-family: 'Press Start 2P', 'Courier New', monospace; font-size: 11px; line-height: 1.6">
+<a href="home.html" style="color: #FFE14D; font-size: 13px">KACPER<span style="color: #FF6FB5">.</span>BLOG</a>
+<button type="button" style="min-height: 44px; padding: 0 14px; background: transparent; color: #EDE9FF; border: 4px solid #EDE9FF; font: inherit; cursor: pointer">MENU</button>
+</header>
+
+<a href="home.html" style="font-family: 'Press Start 2P', monospace; font-size: 10px; line-height: 1.6; padding: 8px 0">« WSZYSTKIE POZIOMY</a>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; font-family: 'Press Start 2P', monospace; font-size: 10px; line-height: 1.6">
+<span style="background: #6CFF7A; color: #1A1040; padding: 8px 10px">LEVEL 03</span><span>CZAS 4 MIN</span>
+<span aria-hidden="true" style="display: flex; gap: 4px"><span style="width: 12px; height: 12px; background: #6CFF7A"></span><span style="width: 12px; height: 12px; border: 2px solid #6CFF7A; box-sizing: border-box"></span><span style="width: 12px; height: 12px; border: 2px solid #6CFF7A; box-sizing: border-box"></span><span style="width: 12px; height: 12px; border: 2px solid #6CFF7A; box-sizing: border-box"></span><span style="width: 12px; height: 12px; border: 2px solid #6CFF7A; box-sizing: border-box"></span></span>
+</div>
+
+<h1 style="margin: 0; font-family: 'Press Start 2P', 'Courier New', monospace; font-weight: 400; font-size: 19px; line-height: 1.6">TIL: <span style="color: #6CFF7A">UsePathBase</span> i aplikacja w podfolderze IIS</h1>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: #C9C2EA"><span>2026-11-09</span><a href="#" style="color: #6CFF7A">#til</a><a href="#" style="color: #6CFF7A">#iis</a></div>
+
+<p style="margin: 0; font-size: 17px">Aplikacja działała pod adresem <code style="background: #24175A; padding: 2px 6px; color: #FFE14D">/blog</code>, ale wszystkie generowane linki wracały bez prefiksu i kończyły się błędem 404.</p>
+
+<h2 style="margin: 8px 0 0; font-family: 'Press Start 2P', monospace; font-weight: 400; font-size: 13px; line-height: 1.6; color: #4DE8FF">Co się działo</h2>
+<p style="margin: 0">Proxy przekazywało żądania razem z prefiksem, a aplikacja nic o nim nie wiedziała. <code style="background: #24175A; padding: 2px 6px; color: #FFE14D">UsePathBase</code> przenosi go ze ścieżki żądania do PathBase, skąd biorą go generatory linków.</p>
+
+<figure style="margin: 0; border: 4px solid #6CFF7A; box-shadow: 6px 6px 0 #0D0826; background: #0D0826">
+<figcaption style="background: #6CFF7A; color: #1A1040; padding: 6px 10px 6px 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: 'Press Start 2P', monospace; font-size: 10px; line-height: 1.6"><span>Program.cs</span><button type="button" style="min-height: 44px; background: #1A1040; color: #6CFF7A; border: 0; padding: 0 12px; font: inherit; cursor: pointer">KOPIUJ</button></figcaption>
+<pre style="margin: 0; padding: 16px; overflow-x: auto; font: inherit; font-size: 13px; line-height: 1.7"><span style="color: #FF6FB5">var</span> app = builder.Build();
+
+app.UsePathBase(<span style="color: #FFE14D">"/blog"</span>);
+<span style="color: #9C93C9">// jawnie, po UsePathBase</span>
+app.UseRouting();</pre>
+</figure>
+
+<aside style="border: 4px solid #FFE14D; background: #24175A; display: flex; flex-direction: column">
+<div style="background: #FFE14D; color: #1A1040; padding: 8px 12px; font-family: 'Press Start 2P', monospace; font-size: 10px; line-height: 1.6">SEKRETNE PRZEJŚCIE</div>
+<p style="margin: 0; padding: 14px 16px">Kolejność ma znaczenie: routing dodany przed UsePathBase dopasuje ścieżkę jeszcze z prefiksem i nic nie znajdzie.</p>
+</aside>
+
+<h2 style="margin: 8px 0 0; font-family: 'Press Start 2P', monospace; font-weight: 400; font-size: 13px; line-height: 1.6; color: #4DE8FF">Loot</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<li style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 14px; height: 14px; background: #6CFF7A; margin-top: 7px"></span><span>Prefiks ustawiaj w jednym miejscu, z konfiguracji.</span></li>
+<li style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="flex: 0 0 14px; height: 14px; background: #6CFF7A; margin-top: 7px"></span><span>Linki generuj, zamiast sklejać je ręcznie.</span></li>
+</ul>
+
+<a href="post.html" style="margin-top: 12px; border: 4px solid #FF6FB5; background: #24175A; box-shadow: 6px 6px 0 #0D0826; color: #EDE9FF; padding: 16px; display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Press Start 2P', monospace; font-size: 10px; line-height: 1.6; color: #FF6FB5">LEVEL 04 »</span><span style="font-weight: 700">Pierwsza tarcza zegarka w Monkey C</span></a>
+
+<form style="background: #FFE14D; color: #1A1040; padding: 18px; box-shadow: 6px 6px 0 #FF6FB5; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.5">
+<label for="nl-jm" style="font-family: 'Press Start 2P', monospace; font-size: 10px; line-height: 1.7">NASTĘPNY POZIOM NA MAILA</label>
+<input id="nl-jm" type="email" placeholder="ty@example.com" style="height: 48px; box-sizing: border-box; border: 3px solid #1A1040; background: #fff; color: #1A1040; padding: 0 12px; font: inherit; font-size: 16px">
+<button type="button" style="height: 48px; background: #1A1040; color: #FFE14D; border: 0; font-family: 'Press Start 2P', monospace; font-size: 10px; cursor: pointer">► SUBSKRYBUJ</button>
+</form>
+
+<footer style="margin-top: auto; padding-top: 16px; border-top: 4px solid #EDE9FF; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; font-family: 'Press Start 2P', monospace; font-size: 9px; line-height: 2">
+<span>© 2026 [NAZWA BLOGA]</span>
+<span style="display: flex; gap: 14px"><a href="#" style="color: #EDE9FF">GITHUB</a><a href="#" style="color: #EDE9FF">RSS</a></span>
+</footer>
+</div>
+</body>
+</html>

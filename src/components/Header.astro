@@ -1,0 +1,20 @@
+---
+import { blog } from '../config';
+import { LANGS, paths, toLang, ui, type Lang } from '../i18n';
+
+interface Props {
+  translations: Partial<Record<Lang, string>>;
+}
+
+const { translations } = Astro.props;
+const lang = toLang(Astro.currentLocale);
+const [first, last] = blog.name.split('.');
+---
+<header class="site-header">
+  <a class="logo" href={paths[lang].home}>{first}<span>.</span>{last}</a>
+  <nav class="langs" aria-label={ui[lang].language}>
+    {LANGS.map((code) => (
+      <a href={translations[code] ?? paths[code].home} hreflang={code} lang={code} aria-current={code === lang ? 'true' : undefined}>{code.toUpperCase()}</a>
+    ))}
+  </nav>
+</header>

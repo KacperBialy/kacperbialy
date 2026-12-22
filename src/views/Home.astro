@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { paths, toLang, ui } from '../i18n';
+import { getPosts } from '../lib/posts';
+
+const lang = toLang(Astro.currentLocale);
+const t = ui[lang];
+const posts = await getPosts(lang);
+const translations = { pl: paths.pl.home, en: paths.en.home };
+---
+<Base description={t.description} translations={translations}>
+  <section class="hero">
+    <span class="player">{t.player}</span>
+    <h1 set:html={t.headline} />
+    <p>{t.description}</p>
+    <div class="pixels" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  </section>
+  <h2 class="section-title">{t.chooseLevel}</h2>
+  <div class="levels">
+    {posts.map((post) => <PostCard post={post} />)}
+  </div>
+</Base>
