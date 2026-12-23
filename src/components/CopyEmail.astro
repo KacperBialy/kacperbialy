@@ -1,0 +1,26 @@
+---
+import { blog } from '../config';
+import { toLang, ui } from '../i18n';
+
+const { email, copyEmail, copied } = ui[toLang(Astro.currentLocale)];
+---
+<span class="copy-email" hidden>
+  <button type="button" title={copyEmail} data-email={blog.email}>{email}</button>
+  <span class="copied" role="status" data-text={copied}></span>
+</span>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.copy-email').forEach((box) => {
+    if (!navigator.clipboard) return;
+    const button = box.querySelector('button')!;
+    const status = box.querySelector<HTMLElement>('.copied')!;
+    let timer = 0;
+    box.hidden = false;
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(button.dataset.email!);
+      status.textContent = status.dataset.text!;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (status.textContent = ''), 1500);
+    });
+  });
+</script>

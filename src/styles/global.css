@@ -84,6 +84,13 @@ a:hover { color: var(--yellow); }
   font-size: 10px;
   line-height: 2;
 }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0 20px; margin: -12px 0; }
+.site-footer a, .copy-email button { padding: 12px 0; color: var(--text); }
+.site-footer a:hover, .copy-email button:hover { color: var(--yellow); }
+.copy-email { position: relative; }
+.copy-email button { border: 0; background: none; font: inherit; cursor: pointer; }
+.copied { position: absolute; left: 0; bottom: 100%; padding: 4px 8px; background: var(--yellow); color: var(--ink); white-space: nowrap; }
+.copied:empty { padding: 0; }
 
 .hero {
   display: flex;

@@ -3,8 +3,8 @@ export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'en';
 
 export const paths = {
-  en: { home: '/', posts: '/posts/', rss: '/rss.xml' },
-  pl: { home: '/pl/', posts: '/pl/posty/', rss: '/pl/rss.xml' },
+  en: { home: '/', posts: '/posts/', rss: '/rss.xml', privacy: '/privacy/' },
+  pl: { home: '/pl/', posts: '/pl/posty/', rss: '/pl/rss.xml', privacy: '/pl/prywatnosc/' },
 };
 
 export const ui = {
@@ -19,9 +19,14 @@ export const ui = {
     allLevels: 'WSZYSTKIE POZIOMY',
     levelMap: 'MAPA POZIOMU',
     language: 'Język',
+    footerNav: 'Stopka',
+    privacy: 'PRYWATNOŚĆ',
     time: 'CZAS',
     updated: 'Aktualizacja',
     copy: 'KOPIUJ',
+    email: 'E-MAIL',
+    copyEmail: 'Skopiuj adres e-mail',
+    copied: 'SKOPIOWANO',
     tip: 'SEKRETNE PRZEJŚCIE',
     warning: 'BOSS FIGHT',
   },
@@ -35,9 +40,14 @@ export const ui = {
     allLevels: 'ALL LEVELS',
     levelMap: 'LEVEL MAP',
     language: 'Language',
+    footerNav: 'Footer',
+    privacy: 'PRIVACY',
     time: 'TIME',
     updated: 'Updated',
     copy: 'COPY',
+    email: 'EMAIL',
+    copyEmail: 'Copy the email address',
+    copied: 'COPIED',
     tip: 'SECRET PASSAGE',
     warning: 'BOSS FIGHT',
   },

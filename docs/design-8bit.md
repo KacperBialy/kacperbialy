@@ -4,13 +4,13 @@ Visual specification of the blog. References: `docs/reference/home.html`, `post.
 
 ## 0. Current scope
 
-Just the blog, no subpages: home page, post page, RSS and SEO basics (section 7a). The rest of the spec describes the target state and waits for a separate request.
+Home page, post page, privacy page, RSS and SEO basics (section 7a). The rest of the spec describes the target state and waits for a separate request.
 
 Differences from the reference files:
 
 - Header: logo and EN / PL switcher (current language in yellow), on phones too, without the MENU button. RSS works but is announced only in `<head>`.
 - Hero without a button; it returns together with the newsletter.
-- Footer: copyright only.
+- Footer: GitHub, LinkedIn, email and privacy. Email is a button that copies the address and confirms it in a yellow label above, no `mailto:` links; without JavaScript it is hidden and the address stays on the privacy page.
 - Newsletter, pagination and navigation between posts: hidden.
 - Tags: text without links.
 
@@ -257,12 +257,12 @@ Performance (affects ranking and experience):
 
 For now there is one shared Open Graph image per language; images with the post title and tag pages come later.
 
-## 7b. Analytics and privacy (later, together)
+## 7b. Analytics and privacy
 
 Analytics:
 
 - Cloudflare Web Analytics, cookieless, so no consent banner.
-- Hosting on Cloudflare Pages: enable it in the dashboard, the script is added automatically; nothing is needed in the code. Other hosting: script in the base layout, token from an environment variable, loaded with `defer`.
+- The blog runs on Cloudflare Workers: analytics is enabled in the dashboard and the script is added automatically; nothing is needed in the code. Other hosting: script in the base layout, token from an environment variable, loaded with `defer`.
 - Script only in the production build; never locally or in previews.
 - A missing token must not break the build or the page.
 - Before adding it, check the current instructions in the Cloudflare documentation.
@@ -282,7 +282,6 @@ If an element that sets cookies is ever added (embedded video, comments, newslet
 
 Each on a separate request:
 
-- Analytics and the privacy page (section 7b).
 - About me page with equipment and projects.
 - Tag pages, pagination, navigation between posts.
 - Newsletter with a button in the hero.

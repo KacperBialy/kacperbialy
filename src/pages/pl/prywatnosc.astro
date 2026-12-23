@@ -1,0 +1,20 @@
+---
+import { blog } from '../../config';
+import { paths } from '../../i18n';
+import Page from '../../views/Page.astro';
+---
+<Page
+  title="Prywatność"
+  description={`Jakie dane przetwarza ${blog.name}: bez ciasteczek i bez profilowania.`}
+  lead="Krótko: ta strona nie używa ciasteczek i nikogo nie profiluje."
+  translations={{ en: paths.en.privacy, pl: paths.pl.privacy }}
+>
+  <h2>Kto prowadzi blog</h2>
+  <p>Blog prowadzi {blog.author}. Kontakt: {blog.email}</p>
+  <h2>Ciasteczka i profilowanie</h2>
+  <p>Strona nie zapisuje ciasteczek ani niczego innego w Twojej przeglądarce. Nie buduje też profili odwiedzających.</p>
+  <h2>Statystyki odwiedzin</h2>
+  <p>Odwiedziny liczy Cloudflare Web Analytics. Widzę zbiorcze liczby, na przykład ile razy otwarto dany post, z jakich krajów były wizyty i z jakiej strony ktoś tu trafił, bez identyfikowania osób.</p>
+  <h2>Serwer</h2>
+  <p>Żeby dostarczyć stronę do Twojej przeglądarki, Cloudflare, na którym działa ten blog, przetwarza Twój adres IP. Szczegóły opisuje <a href="https://www.cloudflare.com/privacypolicy/">polityka prywatności Cloudflare</a>.</p>
+</Page>

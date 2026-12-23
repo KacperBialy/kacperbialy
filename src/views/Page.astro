@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { paths, toLang, ui, type Lang } from '../i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  lead: string;
+  translations: Partial<Record<Lang, string>>;
+}
+
+const { title, description, lead, translations } = Astro.props;
+const lang = toLang(Astro.currentLocale);
+---
+<Base title={title} description={description} translations={translations}>
+  <header class="post-header">
+    <a class="back" href={paths[lang].home}>« {ui[lang].allLevels}</a>
+    <h1>{title}</h1>
+    <p class="lead">{lead}</p>
+  </header>
+  <div class="post-layout">
+    <article class="prose"><slot /></article>
+  </div>
+</Base>

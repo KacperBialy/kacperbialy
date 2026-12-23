@@ -4,7 +4,7 @@ A personal programming blog in the Arcade 8-bit style. A static Astro site gener
 
 ## Current scope
 
-Just the blog, no subpages: home page, post page, RSS. Details in `docs/design-8bit.md`, section "Current scope". The rest of the spec describes the target state and waits for a separate request.
+Home page, post page, privacy page and RSS. Details in `docs/design-8bit.md`, section "Current scope". The rest of the spec describes the target state and waits for a separate request.
 
 Two languages: English (default, `/`) and Polish (`/pl/`). Interface texts live only in `src/i18n.ts`, always in both languages.
 
@@ -38,7 +38,7 @@ Everything in the repository is in English: commits, documentation, code and fil
 ## Technical rules
 
 - Fonts hosted locally, with the `latin-ext` subset (Polish characters). No requests to external font servers.
-- The site works without JavaScript. JS is only an extra: the copy code button, highlighting the current section in the table of contents.
+- The site works without JavaScript. JS is only an extra: the copy code button, copying the email address, highlighting the current section in the table of contents.
 - Syntax highlighting at build time, in palette colors.
 - Fluid layout from 320 px. Code blocks scroll horizontally, the page never does.
 - Accessibility: semantic HTML, visible focus (4 px yellow outline), touch targets of at least 44 px, text contrast of at least 4.5:1, `prefers-reduced-motion` support.

@@ -1,6 +1,16 @@
 ---
+import CopyEmail from './CopyEmail.astro';
 import { blog } from '../config';
+import { paths, toLang, ui } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
 ---
 <footer class="site-footer">
   <span>© {new Date().getFullYear()} {blog.name}</span>
+  <nav aria-label={ui[lang].footerNav}>
+    <a href={blog.github} rel="me">GITHUB</a>
+    <a href={blog.linkedin} rel="me">LINKEDIN</a>
+    <CopyEmail />
+    <a href={paths[lang].privacy}>{ui[lang].privacy}</a>
+  </nav>
 </footer>

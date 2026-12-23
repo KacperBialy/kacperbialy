@@ -1,0 +1,20 @@
+---
+import { blog } from '../config';
+import { paths } from '../i18n';
+import Page from '../views/Page.astro';
+---
+<Page
+  title="Privacy"
+  description={`What data ${blog.name} processes: no cookies and no profiling.`}
+  lead="In short: this site uses no cookies and profiles nobody."
+  translations={{ en: paths.en.privacy, pl: paths.pl.privacy }}
+>
+  <h2>Who runs this blog</h2>
+  <p>This blog is run by {blog.author}. Contact: {blog.email}</p>
+  <h2>Cookies and profiling</h2>
+  <p>The site stores no cookies and nothing else in your browser. It does not build visitor profiles.</p>
+  <h2>Visit statistics</h2>
+  <p>Visits are counted by Cloudflare Web Analytics. I see totals, such as how many times a post was opened, which country visits came from and which site led here, without identifying anyone.</p>
+  <h2>Server</h2>
+  <p>To deliver the page to your browser, Cloudflare, which hosts this blog, processes your IP address. Details are in the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</p>
+</Page>
