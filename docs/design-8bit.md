@@ -251,7 +251,7 @@ The whole site:
 Performance (affects ranking and experience):
 
 - local fonts, `font-display: swap`, preload only for the two files in use;
-- no render-blocking JavaScript; CSS in one small file;
+- no render-blocking JavaScript; CSS inlined in every page, so a page never loads with styles from another deploy;
 - content images with `width`, `height`, `alt` and lazy loading below the first screen;
 - target: Lighthouse 95+ for performance, accessibility and SEO on the home page and the post page.
 

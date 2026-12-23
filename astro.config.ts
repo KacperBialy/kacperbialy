@@ -8,6 +8,7 @@ import { callouts, checklists, codeFrame, copyLabels, flows, typeNames } from '.
 export default defineConfig({
   site: 'https://kacperbialy.com',
   trailingSlash: 'always',
+  build: { inlineStylesheets: 'always' },
   i18n: { locales: [...LANGS], defaultLocale: DEFAULT_LANG },
   integrations: [sitemap()],
   fonts: [
