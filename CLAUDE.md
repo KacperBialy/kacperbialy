@@ -6,7 +6,16 @@ A personal programming blog in the Arcade 8-bit style. A static Astro site gener
 
 Just the blog, no subpages: home page, post page, RSS. Details in `docs/design-8bit.md`, section "Current scope". The rest of the spec describes the target state and waits for a separate request.
 
-Two languages: English (default, `/`) and Polish (`/pl/`). Interface texts live only in `src/i18n.ts`, always in both languages. A post's translation has the same file name in `src/content/posts/pl/` and `src/content/posts/en/`.
+Two languages: English (default, `/`) and Polish (`/pl/`). Interface texts live only in `src/i18n.ts`, always in both languages.
+
+## Posts
+
+A post is a file at `src/content/posts/<language>/<slug>.md`. Its translation has the same file name in the other language folder; without one, the post does not appear in that language. Levels are numbered chronologically across both languages (first post = 01), so numbers never change after publishing.
+
+## Settled
+
+- Name: KACPER.BLOG, set in `src/config.ts`. Changing it also needs new `public/og-pl.png` and `public/og-en.png`.
+- Address: https://kacperbialy.com, set in `astro.config.ts`. A push to `main` deploys it to Cloudflare Workers, configured in `wrangler.jsonc`.
 
 ## Repository language
 
@@ -15,7 +24,6 @@ Everything in the repository is in English: commits, documentation, code and fil
 ## Sources of truth
 
 - Look: `docs/design-8bit.md` and `docs/reference/*.html`. If they disagree, the reference file wins.
-- Decisions and context: `NOTES.md`.
 
 ## Design rules we do not break
 
