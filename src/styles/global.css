@@ -118,6 +118,7 @@ a:hover { color: var(--yellow); }
 .runner-blink { opacity: 0; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .card:hover { transform: translate(2px, 2px); box-shadow: calc(var(--shadow) - 2px) calc(var(--shadow) - 2px) 0 var(--deep); }
   .coin { animation: coin-collect 0.3s calc(1.3s + var(--i) * 0.48s) steps(4, jump-none) forwards, coin-return 0.3s calc(4.2s + var(--i) * 0.12s) steps(3, jump-none) forwards; }
   .runner { animation: runner-appear 0.6s step-end, runner-move 4s linear; }
   .runner-hop { animation: runner-hop 4s; }
@@ -164,6 +165,7 @@ a:hover { color: var(--yellow); }
 .levels { display: flex; flex-direction: column; gap: 28px; }
 
 .card {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   background: var(--surface);
@@ -189,7 +191,10 @@ a:hover { color: var(--yellow); }
 .card-body { flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; }
 .card h3 { font-size: 23px; line-height: 1.25; font-weight: 700; overflow-wrap: break-word; }
 .card h3 a { color: var(--text); }
-.card h3 a:hover { color: var(--yellow); }
+.card h3 a::after { content: ''; position: absolute; inset: -4px; }
+.card:hover h3 a { color: var(--yellow); }
+.card h3 a:focus-visible { outline: none; }
+.card h3 a:focus-visible::after { outline: 4px solid var(--yellow); outline-offset: 4px; }
 .card p { color: var(--muted); }
 .card-meta { font-size: 13px; color: var(--accent); }
 .card-time {

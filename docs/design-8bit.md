@@ -97,7 +97,7 @@ A row of three parts, 4 px border in the post's accent color, `--surface` backgr
 2. Content: title (link), excerpt, meta line `YYYY-MM-DD · #tag #tag` in the accent color.
 3. Time: `CZAS N MIN` label and the time meter.
 
-On a narrow screen the parts stack vertically.
+On a narrow screen the parts stack vertically. The whole card is one link: on hover the title turns yellow and the card moves 2 px towards its shadow.
 
 ### Reading time meter
 Five 16 px squares; filled ones in the accent color, empty ones as a 2 px outline.
