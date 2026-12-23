@@ -9,7 +9,7 @@ Home page, post page, privacy page, RSS and SEO basics (section 7a). The rest of
 Differences from the reference files:
 
 - Header: logo and EN / PL switcher (current language in yellow), on phones too, without the MENU button. RSS works but is announced only in `<head>`.
-- Hero without a button; it returns together with the newsletter.
+- Hero without a button; it returns together with the newsletter. In place of the four squares, a pixel programmer appears, collects them like coins and stops (about 4 seconds, CSS only). With `prefers-reduced-motion` the scene is still. Clicking the programmer shows a speech bubble with the next line from `playerLines` in `src/i18n.ts`.
 - Footer: GitHub, LinkedIn, email and privacy. Email is a button that copies the address and confirms it in a yellow label above, no `mailto:` links; without JavaScript it is hidden and the address stays on the privacy page.
 - Newsletter, pagination and navigation between posts: hidden.
 - Tags: text without links.

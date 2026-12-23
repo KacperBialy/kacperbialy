@@ -103,11 +103,62 @@ a:hover { color: var(--yellow); }
 .hero h1 { font-size: 40px; }
 .hero p { max-width: 620px; color: var(--muted); }
 .player { font-family: var(--pixel); font-size: 12px; color: var(--green); }
-.pixels { display: flex; gap: 6px; }
-.pixels span { width: 18px; height: 18px; background: var(--pink); }
-.pixels span:nth-child(2) { background: var(--yellow); }
-.pixels span:nth-child(3) { background: var(--green); }
-.pixels span:nth-child(4) { background: var(--cyan); }
+.stage { position: relative; width: 272px; height: 72px; margin: -28px 0 -26px; }
+.coin { --i: 0; position: absolute; left: calc(51px + var(--i) * 48px); bottom: 20px; width: 18px; height: 18px; background: var(--pink); }
+.coin:nth-child(2) { --i: 1; background: var(--yellow); }
+.coin:nth-child(3) { --i: 2; background: var(--green); }
+.coin:nth-child(4) { --i: 3; background: var(--cyan); }
+.runner { position: absolute; left: 0; bottom: 0; width: 40px; height: 56px; transform: translateX(228px); }
+.runner svg { display: block; }
+.runner-hop { display: block; padding: 0; border: 0; background: none; cursor: pointer; }
+.hero .speech { position: absolute; left: 284px; bottom: 14px; color: var(--text); font-size: 14px; }
+.speech span { position: relative; display: block; padding: 6px 12px; border: 4px solid var(--text); background: var(--surface); white-space: nowrap; }
+.speech span::before, .speech span::after { content: ''; position: absolute; left: -8px; bottom: 8px; width: 4px; height: 12px; background: var(--text); }
+.speech span::after { left: -12px; bottom: 12px; height: 4px; }
+.runner-blink { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .coin { animation: coin-collect 0.3s calc(1.3s + var(--i) * 0.48s) steps(4, jump-none) forwards, coin-return 0.3s calc(4.2s + var(--i) * 0.12s) steps(3, jump-none) forwards; }
+  .runner { animation: runner-appear 0.6s step-end, runner-move 4s linear; }
+  .runner-hop { animation: runner-hop 4s; }
+  .runner-legs { animation: runner-legs 4s step-end; }
+  .runner-blink { animation: runner-blink 5s 4s step-end infinite; }
+  .runner:hover .runner-hop > svg { animation: runner-jump 0.45s; }
+  .runner:active .runner-hop > svg { animation: none; }
+}
+
+@keyframes runner-appear {
+  0%, 50% { opacity: 0; }
+  25%, 75%, 100% { opacity: 1; }
+}
+@keyframes runner-move {
+  0%, 27% { transform: none; }
+  84%, 100% { transform: translateX(228px); }
+}
+@keyframes runner-hop {
+  0%, 32%, 42%, 44%, 54%, 56%, 66%, 68%, 78%, 100% { transform: none; animation-timing-function: ease-out; }
+  37%, 49%, 61%, 73% { transform: translateY(-16px); animation-timing-function: ease-in; }
+}
+@keyframes runner-legs {
+  0%, 84%, 100% { transform: none; }
+  27%, 32%, 44%, 56%, 68%, 80% { transform: translateX(-20px); }
+  30%, 42%, 54%, 66%, 78%, 82% { transform: translateX(-40px); }
+}
+@keyframes runner-blink {
+  0%, 4%, 100% { opacity: 0; }
+  1% { opacity: 1; }
+}
+@keyframes runner-jump {
+  0%, 100% { transform: none; animation-timing-function: ease-out; }
+  50% { transform: translateY(-16px); animation-timing-function: ease-in; }
+}
+@keyframes coin-collect {
+  to { transform: translateY(-20px); opacity: 0; }
+}
+@keyframes coin-return {
+  from { transform: scale(0); opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
 
 .section-title { margin-bottom: 24px; font-size: 16px; line-height: 1.6; color: var(--cyan); }
 .levels { display: flex; flex-direction: column; gap: 28px; }
@@ -313,6 +364,12 @@ a:hover { color: var(--yellow); }
 
 @media (max-width: 960px) {
   .sidebar { display: none; }
+}
+
+@media (max-width: 640px) {
+  .hero .speech { left: auto; right: 0; bottom: 84px; font-size: 13px; }
+  .speech span::before { left: auto; right: 12px; bottom: -8px; width: 12px; height: 4px; }
+  .speech span::after { left: auto; right: 16px; bottom: -12px; width: 4px; }
 }
 
 @media (max-width: 480px) {

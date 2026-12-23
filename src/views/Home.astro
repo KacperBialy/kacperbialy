@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostCard from '../components/PostCard.astro';
+import Runner from '../components/Runner.astro';
 import { paths, toLang, ui } from '../i18n';
 import { getPosts } from '../lib/posts';
 
@@ -14,7 +15,7 @@ const translations = { pl: paths.pl.home, en: paths.en.home };
     <span class="player">{t.player}</span>
     <h1 set:html={t.headline} />
     <p>{t.description}</p>
-    <div class="pixels" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <Runner />
   </section>
   <h2 class="section-title">{t.chooseLevel}</h2>
   <div class="levels">

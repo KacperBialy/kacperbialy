@@ -1,0 +1,124 @@
+---
+import { playerLines, toLang, ui } from '../i18n';
+
+const lang = toLang(Astro.currentLocale);
+
+const COLORS: Record<string, string> = {
+  Y: 'yellow',
+  T: 'text',
+  K: 'ink',
+  M: 'off-border',
+  G: 'green',
+  C: 'cyan',
+  P: 'pink',
+};
+
+const body = [
+  '.......KKKKKK.......',
+  '.....KKKYYYYYKKK....',
+  '....KYYYYYYYYYYK....',
+  '...KYYYYYYYYYYYYKK..',
+  '..KYYYYYYYYYKKKYYK..',
+  '..KYYYYYYKKKKKKKYYK.',
+  '.KYYYYYYKKKKKKKKKYYK',
+  '.KYYYYYKKKTKKKTTKKYK',
+  'KYYYYYKKTTTTTTTTKKYK',
+  'KYYYYKKTTTKTTTKTKKK.',
+  'KYYYYKKTTTKTTTKTKK..',
+  '.KYYYKKTTTKTTTKTKK..',
+  '.KYYYYKTTTTTTTTTK...',
+  '..KYYYYKTTTTTTTK....',
+  '...KYYYYKKKKKKKKKKK.',
+  '....KKYYYYKYKKGGGGK.',
+  '.....KYYKYYYKKGGGGK.',
+  '....KYYYKKKYKKGGGK..',
+  '....KYYYKTTKKKKKKK..',
+  '....KYYYKTTKMMMMMK..',
+  '.....KKKKKKKKKKKK...',
+];
+
+const legs = [
+  [
+    '......KYYYYYYYK.....',
+    '......KCCCKCCCK.....',
+    '......KCCCKCCCK.....',
+    '......KCCCKCCCK.....',
+    '......KPPPKPPPK.....',
+    '.....KPPPPKPPPPK....',
+    '.....KKKKKKKKKKK....',
+  ],
+  [
+    '......KYYYYYYYK.....',
+    '....KKKCCCCCCCK.....',
+    '...KCCCCCKKCCCCK....',
+    '..KPPPKKK..KCCCKK...',
+    '..KPPKK.....KPPPK...',
+    '...KK.......KPPPK...',
+    '.............KKK....',
+  ],
+  [
+    '......KYYYYYYYK.....',
+    '.......KCCCCCK......',
+    '.......KCCCCCK......',
+    '.......KCCCCCK......',
+    '.......KPPKPPK......',
+    '.......KPPPPPPK.....',
+    '.......KKKKKKKK.....',
+  ],
+];
+
+const WIDTH = body[0].length;
+
+const draw = (rows: string[], left = 0) =>
+  Object.entries(COLORS).flatMap(([key, color]) => {
+    const d = rows
+      .flatMap((row, y) =>
+        [...row.matchAll(new RegExp(`${key}+`, 'g'))].map(
+          (run) => `M${left + run.index} ${y}h${run[0].length}v1h-${run[0].length}z`,
+        ),
+      )
+      .join('');
+    return d ? [{ d, fill: `var(--${color})` }] : [];
+  });
+
+const bodyPaths = draw(body);
+const legPaths = legs.flatMap((rows, frame) => draw(rows, frame * WIDTH));
+---
+<div class="stage">
+  <span class="coin"></span><span class="coin"></span><span class="coin"></span><span class="coin"></span>
+  <div class="runner">
+    <button class="runner-hop" type="button" aria-label={ui[lang].pokePlayer} data-lines={JSON.stringify(playerLines[lang])}>
+      <svg viewBox="0 0 20 28" width="40" height="56" shape-rendering="crispEdges" aria-hidden="true">
+        {bodyPaths.map((path) => <path {...path} />)}
+        <g class="runner-blink">
+          <path fill="var(--text)" d="M10 9h1v3h-1zM14 9h1v3h-1z" />
+          <path fill="var(--ink)" d="M9 10h3v1h-3zM13 10h3v1h-3z" />
+        </g>
+        <svg y="21" width="20" height="7" viewBox="0 0 20 7">
+          <g class="runner-legs">{legPaths.map((path) => <path {...path} />)}</g>
+        </svg>
+      </svg>
+    </button>
+  </div>
+  <p class="speech" role="status"></p>
+</div>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.runner-hop')!;
+  const speech = document.querySelector<HTMLElement>('.speech')!;
+  const lines: string[] = JSON.parse(button.dataset.lines!);
+  let next = 0;
+  let timer = 0;
+  let shownAt = -Infinity;
+
+  button.addEventListener('click', () => {
+    if (performance.now() - shownAt < 800) return;
+    shownAt = performance.now();
+    const bubble = document.createElement('span');
+    bubble.textContent = lines[next];
+    next = (next + 1) % lines.length;
+    speech.replaceChildren(bubble);
+    clearTimeout(timer);
+    timer = window.setTimeout(() => speech.replaceChildren(), 2500);
+  });
+</script>

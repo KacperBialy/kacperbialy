@@ -45,7 +45,7 @@ Everything in the repository is in English: commits, documentation, code and fil
 ## Technical rules
 
 - Fonts hosted locally, with the `latin-ext` subset (Polish characters). No requests to external font servers.
-- The site works without JavaScript. JS is only an extra: the copy code button, copying the email address, highlighting the current section in the table of contents.
+- The site works without JavaScript. JS is only an extra: the copy code button, copying the email address, the player's speech bubble, highlighting the current section in the table of contents.
 - Syntax highlighting at build time, in palette colors.
 - Fluid layout from 320 px. Code blocks scroll horizontally, the page never does.
 - Accessibility: semantic HTML, visible focus (4 px yellow outline), touch targets of at least 44 px, text contrast of at least 4.5:1, `prefers-reduced-motion` support.
