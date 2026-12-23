@@ -4,9 +4,16 @@ A personal programming blog in the Arcade 8-bit style. A static Astro site gener
 
 ## Current scope
 
-Home page, post page, privacy page and RSS. Details in `docs/design-8bit.md`, section "Current scope". The rest of the spec describes the target state and waits for a separate request.
+Home page, post page, privacy page and RSS. Details in `docs/design-8bit.md`, section "Current scope". The rest of the spec describes the target state and waits for a separate request. When the scope grows, update both this section and that one.
 
 Two languages: English (default, `/`) and Polish (`/pl/`). Interface texts live only in `src/i18n.ts`, always in both languages.
+
+## Commands
+
+- `npm run dev`: http://localhost:4321, reloads on save. Use it while working. When it starts in the background, stop it with `npx astro dev stop`.
+- `npm run check`: type check.
+- `npm run build`: builds the site to `dist/`.
+- `npm run preview`: serves the last build on the same port. Use it for the final look; run `npm run build` first.
 
 ## Posts
 
@@ -23,7 +30,7 @@ Everything in the repository is in English: commits, documentation, code and fil
 
 ## Sources of truth
 
-- Look: `docs/design-8bit.md` and `docs/reference/*.html`. If they disagree, the reference file wins.
+- Look: `docs/design-8bit.md` and `docs/reference/*.html`. If they disagree, the reference file wins, except for the differences listed in the spec's section "Current scope".
 
 ## Design rules we do not break
 
@@ -47,15 +54,15 @@ Everything in the repository is in English: commits, documentation, code and fil
 
 ## Way of working
 
-- Before using a framework or library, check its current documentation; do not assume the API from memory.
-- Small steps. After each one: build, preview in the browser, compare with the reference file.
+- Before using an API you have not used in this project yet, check its documentation; do not assume it from memory. Versions are in `package.json`. Astro: https://docs.astro.build. Markdown plugins (Sätteri): https://satteri.bruits.org/docs/.
+- After a change that affects the look: open it in the browser at 1280 px and 390 px, compare with the reference file, and make sure nothing scrolls sideways at 320 px. Text fixes and changes to documentation do not need this.
 - Do not add features, sections or content I did not ask for. Raise suggestions separately.
-- Sample texts from the reference files are filler. Do not treat them as my posts; they go into the repo as entries marked `draft: true`. Exception: `src/content/posts/pl/host-header-injection.md` (and its translation in `en/`) is the first post and is published.
+- Sample texts from the reference files are filler. Never publish them as my posts; if one is needed as an entry, mark it `draft: true`.
 
 ## Commits
 
 - One commit is one finished, working change that makes sense on its own. Not every step, tweak or round of feedback.
-- Small fixes to the latest change go into it with `git commit --amend`, not into a new commit. Update the message if the scope changed.
+- Follow-up fixes go into the latest commit with `git commit --amend`, but only when that commit is the same change you are still working on. A fix to anything older or unrelated is a new commit. Update the message if the scope changed.
 - Do not mix unrelated changes in one commit.
 - Before committing, `npm run check` and `npm run build` must pass.
 - Message in English, imperative mood, subject up to 60 characters, no trailing period: `Add tag pages`, not `Added tags` or `fixes`.
