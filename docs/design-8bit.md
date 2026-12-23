@@ -150,6 +150,11 @@ The file name comes from the block metadata in Markdown: `title="Program.cs"` af
 
 In Markdown: a quote starting with `[!WARNING]` (warning) or `[!TIP]` (tip).
 
+### Flow diagram
+Steps stacked vertically with a `▼` between them. Each step: 4 px cyan border, `--surface` background, a label on a border-colored background on the left (on phones: at the top). Steps that deserve attention (an attacker, a check) are pink.
+
+In Markdown: a quote starting with `[!FLOW]`, then a numbered list. Each item starts with its label: `**LABEL**` for cyan, `***LABEL***` for pink.
+
 ### Checklist ("Loot")
 In Markdown: a task list (`- [x]`, `- [ ]`). A list without bullets; a 16 px square before each item: filled green (done) or a 3 px outline (to do).
 

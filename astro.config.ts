@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import { arcadeTheme } from './src/lib/shiki-theme';
 import { DEFAULT_LANG, LANGS } from './src/i18n';
-import { callouts, checklists, codeFrame, copyLabels, typeNames } from './src/lib/markdown';
+import { callouts, checklists, codeFrame, copyLabels, flows, typeNames } from './src/lib/markdown';
 
 export default defineConfig({
   site: 'https://kacperbialy.com',
@@ -31,7 +31,7 @@ export default defineConfig({
     },
   ],
   markdown: {
-    processor: satteri({ hastPlugins: [callouts, checklists, copyLabels] }),
+    processor: satteri({ hastPlugins: [flows, callouts, checklists, copyLabels] }),
     shikiConfig: {
       theme: arcadeTheme,
       transformers: [typeNames, codeFrame],

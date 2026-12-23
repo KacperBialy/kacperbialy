@@ -55,6 +55,33 @@ export const codeFrame: ShikiTransformer = {
   },
 };
 
+const isElement = (node: ElementContent): node is Element => node.type === 'element';
+
+const flowStep = (item: Element): Element => {
+  const label = item.children.find(isElement);
+  if (!label) return item;
+  const step = el('li', 'flow-step', [
+    el('div', 'flow-label', [label]),
+    el('div', 'flow-body', item.children.slice(item.children.indexOf(label) + 1)),
+  ]);
+  if (label.tagName === 'em') step.properties.className = ['flow-step', 'flow-alert'];
+  return step;
+};
+
+export const flows = defineHastPlugin({
+  name: 'flows',
+  element: {
+    filter: ['blockquote'],
+    visit(node, ctx) {
+      const [marker, list] = node.children.filter(isElement);
+      if (list?.tagName !== 'ol' || ctx.textContent(marker).trim() !== '[!FLOW]') return;
+      const flow = el('ol', 'flow', list.children.filter(isElement).map(flowStep));
+      flow.properties.role = 'list';
+      return flow;
+    },
+  },
+});
+
 export const callouts = defineHastPlugin({
   name: 'callouts',
   element: {
