@@ -156,7 +156,7 @@ Steps stacked vertically with a `▼` between them. Each step: 4 px cyan border,
 In Markdown: a quote starting with `[!FLOW]`, then a numbered list. Each item starts with its label: `**LABEL**` for cyan, `***LABEL***` for pink.
 
 ### Checklist ("Loot")
-In Markdown: a task list (`- [x]`, `- [ ]`). A list without bullets; a 16 px square before each item: filled green (done) or a 3 px outline (to do).
+In Markdown: a task list (`- [x]`, `- [ ]`). A list without bullets; a 16 px square before each item: filled green (done) or a 3 px outline (to do). Readers can tick the items; it works without JavaScript and the state is not saved.
 
 ### Table of contents ("MAPA POZIOMU")
 Side box with a 4 px `--text` border, about 240 px wide. Built from the post's h2 headings. Current section in yellow with a `►` prefix. Omitted on phones.

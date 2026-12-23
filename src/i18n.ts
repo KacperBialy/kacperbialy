@@ -24,8 +24,6 @@ export const ui = {
     copy: 'KOPIUJ',
     tip: 'SEKRETNE PRZEJŚCIE',
     warning: 'BOSS FIGHT',
-    done: 'Zrobione:',
-    todo: 'Do zrobienia:',
   },
   en: {
     locale: 'en_US',
@@ -42,8 +40,6 @@ export const ui = {
     copy: 'COPY',
     tip: 'SECRET PASSAGE',
     warning: 'BOSS FIGHT',
-    done: 'Done:',
-    todo: 'To do:',
   },
 } satisfies Record<Lang, Record<string, string>>;
 

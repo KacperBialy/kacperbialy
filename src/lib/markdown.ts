@@ -111,13 +111,13 @@ export const callouts = defineHastPlugin({
 export const checklists = defineHastPlugin({
   name: 'checklists',
   element: {
-    filter: ['input'],
-    visit(node, ctx) {
-      if (node.properties.type !== 'checkbox') return;
-      const done = Boolean(node.properties.checked);
-      const box = el('span', 'check');
-      box.properties = { className: done ? ['check', 'check-done'] : ['check'], ariaHidden: 'true' };
-      ctx.replaceNode(node, [box, el('span', 'sr-only', [text(done ? labels(ctx.fileURL).done : labels(ctx.fileURL).todo)])]);
+    filter: ['li'],
+    visit(node) {
+      const [input, ...rest] = node.children;
+      if (input?.type !== 'element' || input.properties.type !== 'checkbox') return;
+      const { disabled, ...properties } = input.properties;
+      const label = el('label', 'check', [{ ...input, properties }, ...rest]);
+      return { ...node, children: [label] };
     },
   },
 });
