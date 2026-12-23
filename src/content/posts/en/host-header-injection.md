@@ -2,7 +2,7 @@
 title: "Host header injection: what AllowedHosts really gives you"
 highlight: AllowedHosts
 description: "One setting in appsettings is not enough when your app sits behind a reverse proxy. I take apart the Forwarded headers and show where the app gets its public address from."
-date: 2026-12-12
+date: 2026-12-23
 tags: [security, aspnetcore]
 draft: false
 ---
